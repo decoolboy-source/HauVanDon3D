@@ -595,7 +595,15 @@ rows = "".join(
     for (n, a, t, vt) in AREA if vt in COLD or t)
 html_head = open(os.path.join(HERE, "khung.html"), encoding="utf-8").read()
 out = html_head.replace("/*THREE*/", three_js).replace("/*DATA*/", "const D=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";").replace("<!--ROWS-->", rows)
-out = out.replace("/*NGUOI*/", NGUOI_THUC_HIEN)   # khung tên ghi chữ, không chèn logo (anh Đệ chốt 10/12/2026)
+# Logo chỉ ở góc phải tiêu đề (logo KH + NASA); khung tên góc trái dưới ghi chữ, không logo (anh Đệ chốt 10/12/2026).
+import base64
+def _uri(f):
+    return ("data:image/png;base64," if f.endswith("png") else "data:image/jpeg;base64,") + base64.b64encode(open(os.path.join(HERE, f), "rb").read()).decode()
+out = out.replace("/*LOGO*/", _uri("logo_nasa.png")).replace("/*NGUOI*/", NGUOI_THUC_HIEN)
+_kh = [f for f in ("logo_khach_hang.png", "logo_khach_hang.jpg") if os.path.exists(os.path.join(HERE, f))]
+if not _kh:
+    print("CHÚ Ý: chưa có logo khách hàng (logo_khach_hang.png) – góc phải tiêu đề chỉ có logo NASA")
+out = out.replace("/*LOGO_KH_HEAD*/", f'<img class="lg" src="{_uri(_kh[0])}" alt="Khách hàng">' if _kh else "")
 dst = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "VD05126_MoHinh3D_R00_20261210.html")
 open(dst, "w", encoding="utf-8").write(out)
 print("ok", dst, len(B), "khối", len(L), "nhãn", len(COLS), "cột", len(DOOR_DONE), "cửa", round(len(out) / 1024), "KB")

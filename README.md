@@ -8,7 +8,7 @@ Mô hình 3D mặt bằng công nghệ – kho lạnh – IQF giai đoạn 1. Ch
 
 ## Nội dung
 - `index.html` – mô hình bản R00 (10/12/2026), một file tự chứa, chạy không cần mạng.
-- `3D_nguon/` – mã nguồn để dựng lại: `build_3d.py` (bảng phòng, thiết bị, mái), `khung.html` (giao diện), `blk.json`, `furn.json` (dữ liệu trích từ bản vẽ), three.js r128 + OrbitControls (giấy phép MIT).
+- `3D_nguon/` – mã nguồn để dựng lại: `build_3d.py` (bảng phòng, thiết bị, mái), `khung.html` (giao diện), `blk.json`, `furn.json` (dữ liệu trích từ bản vẽ), logo, three.js r128 + OrbitControls (giấy phép MIT).
 
 Dựng lại: `cd 3D_nguon && python build_3d.py ../index.html`
 
