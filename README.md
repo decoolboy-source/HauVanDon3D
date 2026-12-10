@@ -1,0 +1,15 @@
+# Nhà máy chế biến hàu Vân Đồn – mô hình 3D sơ bộ (VD05126 · R05)
+
+Mô hình 3D mặt bằng công nghệ – kho lạnh – IQF giai đoạn 1, chủ đầu tư BIM Group, đơn vị thực hiện NASA.
+
+**Xem trực tuyến:** https://decoolboy-source.github.io/HauVanDon3D/ (mở bằng Chrome; giữ chuột trái để xoay, chuột phải để dời, cuộn để phóng to; các nút dưới cùng chọn góc nhìn, ẩn/hiện vách, trần, mái, tầng 2).
+
+![Phối cảnh R05](preview.png)
+
+## Nội dung
+- `index.html` – mô hình bản R05 (10/12/2026), một file tự chứa, chạy không cần mạng.
+- `3D_nguon/` – mã nguồn để dựng lại: `build_3d.py` (bảng phòng, thiết bị, mái), `khung.html` (giao diện), `blk.json`, `furn.json` (dữ liệu trích từ bản vẽ), logo, three.js r128 + OrbitControls (giấy phép MIT).
+
+Dựng lại: `cd 3D_nguon && python build_3d.py ../index.html`
+
+Nhãn tím trong mô hình là phần đề xuất bố trí, chờ duyệt.
