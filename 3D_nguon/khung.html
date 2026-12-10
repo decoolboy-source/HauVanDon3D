@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nhà máy hàu Vân Đồn 3D</title>
 <style>
 :root{--ac:#0a6ebd;--bg:#eef1f4;--pn:rgba(255,255,255,.95);--tx:#14202e;--mu:#4a5a6c;--bd:#c9d2dc;--bt:#fff}
@@ -12,6 +12,7 @@ h1{font-size:16px;margin:0;color:var(--ac)}.s{font-size:12px;color:var(--mu);mar
 .tb{position:fixed;left:10px;bottom:58px;background:var(--pn);border:2px solid var(--ac);font-size:11px;border-collapse:collapse}
 .tb td{border:1px solid var(--bd);padding:3px 8px}.tb th{background:var(--ac);color:#fff;padding:3px 8px;text-align:left}
 nav{position:fixed;bottom:0;left:0;right:0;padding:6px;background:var(--pn);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--bd)}
+.vws,.tgs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#ti{display:none}
 button{font:inherit;padding:7px 11px;border:1px solid var(--bd);border-radius:6px;background:var(--bt);color:var(--tx);cursor:pointer}
 button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.sep{width:1px;background:var(--bd);margin:0 4px}
 aside{position:fixed;right:10px;top:92px;width:280px;max-height:calc(100% - 150px);overflow:auto;background:var(--pn);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:8px;font-size:12px;padding:8px 10px}
@@ -20,7 +21,18 @@ aside i{width:14px;height:10px;display:inline-block;border:1px solid #889;flex:n
 aside table{width:100%;border-collapse:collapse;font-size:11px}aside td{padding:2px 0;border-bottom:1px solid var(--bd)}
 aside td.t{color:#2a6fd6;white-space:nowrap;padding:0 6px}aside td.r{text-align:right;white-space:nowrap}
 .note{color:var(--mu);font-size:11px;line-height:1.4;margin-top:6px}
-@media(max-width:800px){aside,.tb,.co{display:none}h1{font-size:14px}.s{display:none}}
+@media(max-width:800px),(max-height:500px){
+header{flex-wrap:wrap;gap:6px 8px;padding:6px 10px calc(6px) ;padding-top:max(6px,env(safe-area-inset-top))}
+header>div:first-child{order:2;flex:1 0 100%}h1{font-size:13px;line-height:1.3}.s,.co{display:none}
+.lg{order:1;height:28px;padding:2px 4px;border-radius:4px}
+nav{display:block;padding:5px 0 calc(5px + env(safe-area-inset-bottom))}
+.vws,.tgs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vws::-webkit-scrollbar,.tgs::-webkit-scrollbar{display:none}
+.vws{margin-bottom:5px}.sep{display:none}
+button{flex:none;font-size:13px;padding:7px 10px;white-space:nowrap}#ti{display:inline-block}
+.tb{display:none}aside{display:none;left:0;right:0;top:auto;bottom:var(--nh,92px);width:auto;max-height:50vh;border-radius:12px 12px 0 0;border:0;border-top:3px solid var(--ac);box-shadow:0 -6px 20px rgba(0,0,0,.18);font-size:12.5px;padding:10px 14px}
+body.info aside{display:block}
+@media(max-height:500px){header{flex-wrap:nowrap;padding:4px 10px}header>div:first-child{order:0;flex:1 1 auto;min-width:0}h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lg{order:2;height:24px}nav{display:flex;flex-wrap:nowrap;gap:6px;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}.vws{margin:0;flex:1 1 60%;min-width:0}.tgs{flex:1 1 40%;min-width:0;padding-left:0}aside{max-height:62vh;left:auto;width:min(420px,60vw);border-radius:12px 0 0 0}}aside .tb{display:table;position:static;width:100%;margin:0 0 6px;font-size:11.5px}
+}
 </style></head><body><div id="v"></div>
 <header><div><h1>Nhà máy chế biến hàu Vân Đồn – mô hình 3D sơ bộ (R00 · 10/12/2026)</h1>
 <div class="s">Mô hình mặt bằng công nghệ giai đoạn 1, dựng từ bản vẽ kiến trúc của chủ đầu tư và các bảng tính tải lạnh, điều hòa, chọn thiết bị hệ lạnh của NASA · nhà xưởng 79 × 64 m, trần panel +4,0 m, mái xưởng 2 nhịp phủ pin mặt trời, khối văn phòng 2 tầng (sàn tầng 2 +4,5 m) mái bằng · kho đông −20 °C 6 module (panel PIR 125), kho mát 0–5 °C (PIR 100), khu chế biến điều hòa 22 °C (PIR 50, FCU treo trần) · IQF 500 kg/h, chừa vị trí mở rộng GĐ2–GĐ3 · phòng máy NH₃, dàn ngưng trên sàn mái phòng máy, máy đá vảy và thiết bị dây chuyền (nhãn tím = đề xuất)</div></div>
@@ -31,9 +43,9 @@ aside td.t{color:#2a6fd6;white-space:nowrap;padding:0 6px}aside td.r{text-align:
 <div><i style="background:#dbe6fa"></i>PIR 125 – kho lạnh −20 °C</div><div><i style="background:#e6effc"></i>PIR 100 – kho mát</div><div><i style="background:#f7f7f2"></i>PIR 50 – nhà xưởng</div><div><i style="background:#ede0cc"></i>Tường xây – phụ trợ, văn phòng</div><div><i style="background:#8cb89e"></i>Nền epoxy – xưởng</div><div><i style="background:#9eb3cc"></i>Nền epoxy – kho mát / kho lạnh</div>
 <b>Cửa</b><div><i style="background:#3373cc"></i>Cửa trượt kho lạnh, kho mát</div><div><i style="background:#f2991f"></i>Cửa nhà xưởng</div><div><i style="background:#8cbfe6"></i>Vách kính</div>
 <b>Thiết bị</b><div><i style="background:#4d8cd9"></i>IQF 500 kg/h (nhạt: chừa GĐ2–GĐ3)</div><div><i style="background:#338c66"></i>Băng tải tách ruột TB14</div><div><i style="background:#40a6b3"></i>Máy rửa ruột TB10</div><div><i style="background:#1247ad"></i>Dàn lạnh</div><div><i style="background:#d9b326"></i>Máy nén NH₃</div><div><i style="background:#c7bd8c"></i>Bình áp lực NH₃</div><div><i style="background:#739e8c"></i>Dàn ngưng bay hơi</div><div><i style="background:#66b3e6"></i>Máy đá vảy</div><div><i style="background:#1f6bd1"></i>FCU treo trần (ceiling suspended)</div><div><i style="background:#5980a6"></i>Chiller, máy đóng gói</div><div><i style="background:#8c664d"></i>Băng cào, máy nghiền vỏ</div><div style="color:#6b21a8;font-weight:600">Chữ tím: đề xuất bố trí, chờ duyệt</div><div><i style="background:#8c949e"></i>Cột thép</div>
-<div class="note">Nhãn tím = đề xuất bố trí của NASA (phòng máy NH₃, dàn ngưng, máy đá, thiết bị dây chuyền). Các nút dưới cùng: chọn góc nhìn, ẩn/hiện vách, trần, mái + cột, tầng 2 và chữ. Bấm giữ chuột trái để xoay, chuột phải để dời, cuộn để phóng to.</div></aside>
-<nav><button data-v="iso" class="on">Phối cảnh</button><button data-v="top">Mặt bằng</button><button data-v="kho">Kho lạnh + xuất hàng</button><button data-v="iqf">IQF + đóng gói</button><button data-v="cb">Chế biến + kho mát</button><button data-v="tr">Rửa + tách ruột</button><button data-v="vo">Khu vỏ</button><button data-v="pt">Phụ trợ + chiller</button><button data-v="vp">Văn phòng + WC</button><button data-v="t2">Tầng 2 văn phòng</button><span class="sep"></span>
-<button id="tw" class="on">Vách</button><button id="tc">Trần</button><button id="tr">Mái + cột</button><button id="t2b" class="on">Tầng 2</button><button id="tl" class="on">Chữ</button></nav>
+<div class="note">Nhãn tím = đề xuất bố trí của NASA (phòng máy NH₃, dàn ngưng, máy đá, thiết bị dây chuyền). Các nút dưới cùng: chọn góc nhìn, ẩn/hiện vách, trần, mái + cột, tầng 2 và chữ. Máy tính: giữ chuột trái để xoay, chuột phải để dời, cuộn để phóng to. Điện thoại: 1 ngón để xoay, 2 ngón để phóng to và dời.</div></aside>
+<nav><div class="vws"><button data-v="iso" class="on">Phối cảnh</button><button data-v="top">Mặt bằng</button><button data-v="kho">Kho lạnh + xuất hàng</button><button data-v="iqf">IQF + đóng gói</button><button data-v="cb">Chế biến + kho mát</button><button data-v="tr">Rửa + tách ruột</button><button data-v="vo">Khu vỏ</button><button data-v="pt">Phụ trợ + chiller</button><button data-v="vp">Văn phòng + WC</button><button data-v="t2">Tầng 2 văn phòng</button></div><span class="sep"></span>
+<div class="tgs"><button id="ti">ⓘ Thông tin</button><button id="tw" class="on">Vách</button><button id="tc">Trần</button><button id="tr">Mái + cột</button><button id="t2b" class="on">Tầng 2</button><button id="tl" class="on">Chữ</button></div></nav>
 /*THREE*/
 <script>
 /*DATA*/
@@ -66,10 +78,13 @@ for(const l of D.L){const [t,x,y,z,s,k]=l;const cv=document.createElement('canva
  const m=new THREE.Mesh(pl,new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(x,z+0.02,-y);m.renderOrder=5;(/2$/.test(k)?G.t2:G.lab).add(m)}
 const VW={iso:[[-45,95,52],[40,0,-30]],top:[[39.5,135,-31.99],[39.5,0,-32]],kho:[[52,28,22],[54,0,-7]],iqf:[[24,42,14],[40,0,-26]],cb:[[86,30,-2],[66,0,-25]],
  tr:[[30,30,-22],[42,0,-47]],vo:[[52,30,-86],[52,0,-58]],pt:[[-26,30,-22],[6,0,-40]],vp:[[10,26,18],[18,0,-14]],t2:[[2,52,40],[38,4.5,-14]]};
-function go(k){C.position.set(...VW[k][0]);ctl.target.set(...VW[k][1]);ctl.update()}
+let cur='iso';function go(k){cur=k;const [p,t]=VW[k];const f=C.aspect<1?Math.min(1.7,0.72/C.aspect):1;C.position.set(t[0]+(p[0]-t[0])*f,t[1]+(p[1]-t[1])*f,t[2]+(p[2]-t[2])*f);ctl.target.set(...t);ctl.update()}
 document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x===b));go(b.dataset.v)});
 const tg=(id,g)=>{const b=document.getElementById(id);b.onclick=()=>{g.visible=!g.visible;b.classList.toggle('on',g.visible)}};tg('tw',G.wall);tg('tc',G.ceil);tg('tr',G.roof);tg('tl',G.lab);tg('t2b',G.t2);
-function rs(){const w=innerWidth,h=innerHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const mq=matchMedia('(max-width:800px),(max-height:500px)'),tbl=document.querySelector('.tb'),asd=document.querySelector('aside');
+function place(){if(mq.matches){if(tbl.parentNode!==asd)asd.prepend(tbl)}else{document.body.classList.remove('info');document.getElementById('ti').classList.remove('on');if(tbl.parentNode===asd)document.body.insertBefore(tbl,asd)}document.documentElement.style.setProperty('--nh',document.querySelector('nav').offsetHeight+'px')}
+document.getElementById('ti').onclick=e=>{e.currentTarget.classList.toggle('on',document.body.classList.toggle('info'))};
+let lastPortrait=null;function rs(){const w=innerWidth,h=innerHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();place();const pt=w<h;if(lastPortrait!==null&&pt!==lastPortrait)go(cur);lastPortrait=pt}addEventListener('resize',rs);rs();
 {const hs=location.hash.slice(1).split('+'),h=hs[0];if(hs.includes('mai'))document.getElementById('tr').click();if(hs.includes('not2'))document.getElementById('t2b').click();if(hs.includes('tran'))document.getElementById('tc').click();const k=VW[h]?h:'iso';go(k);document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===k))}
 window.__go=go;
 R.setAnimationLoop(()=>{ctl.update();R.render(S,C)});
