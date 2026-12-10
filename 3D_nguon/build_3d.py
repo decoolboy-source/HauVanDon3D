@@ -15,8 +15,7 @@ import json, os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLK = json.load(open(os.path.join(HERE, "blk.json"), encoding="utf-8"))
 
-NGUOI_THUC_HIEN = "Dương Quốc Đệ"   # người thực hiện (khung tên)
-LOGO = os.path.join(HERE, "logo_nasa.png")   # logo NASA (bản thu nhỏ từ NASA-ND01_Logo)
+NGUOI_THUC_HIEN = "DQD"   # người thực hiện (khung tên)
 H_TRAN = 4.0       # trần panel
 H_MAI = 7.7        # diềm mái
 H_DINH = 9.7       # đỉnh mái
@@ -596,17 +595,7 @@ rows = "".join(
     for (n, a, t, vt) in AREA if vt in COLD or t)
 html_head = open(os.path.join(HERE, "khung.html"), encoding="utf-8").read()
 out = html_head.replace("/*THREE*/", three_js).replace("/*DATA*/", "const D=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";").replace("<!--ROWS-->", rows)
-import base64
-out = out.replace("/*LOGO*/", "data:image/png;base64," + base64.b64encode(open(LOGO, "rb").read()).decode()).replace("/*NGUOI*/", NGUOI_THUC_HIEN)
-# logo khách hàng: đặt file logo_khach_hang.png (hoặc .jpg) cạnh build_3d.py; chưa có thì chỉ ghi tên
-_kh = [f for f in ("logo_khach_hang.png", "logo_khach_hang.jpg") if os.path.exists(os.path.join(HERE, f))]
-if _kh:
-    _mime = "image/png" if _kh[0].endswith("png") else "image/jpeg"
-    _uri = f"data:{_mime};base64," + base64.b64encode(open(os.path.join(HERE, _kh[0]), "rb").read()).decode()
-    out = out.replace("/*LOGO_KH*/", f'<img src="{_uri}" alt="">').replace("/*LOGO_KH_HEAD*/", f'<img class="lg" src="{_uri}" alt="Khách hàng">')
-else:
-    print("CHÚ Ý: chưa có logo khách hàng (logo_khach_hang.png) – khung tên chỉ ghi tên")
-    out = out.replace("/*LOGO_KH*/", "").replace("/*LOGO_KH_HEAD*/", "")
-dst = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "VD05126_MoHinh3D_R05_20261210.html")
+out = out.replace("/*NGUOI*/", NGUOI_THUC_HIEN)   # khung tên ghi chữ, không chèn logo (anh Đệ chốt 10/12/2026)
+dst = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "VD05126_MoHinh3D_R00_20261210.html")
 open(dst, "w", encoding="utf-8").write(out)
 print("ok", dst, len(B), "khối", len(L), "nhãn", len(COLS), "cột", len(DOOR_DONE), "cửa", round(len(out) / 1024), "KB")
