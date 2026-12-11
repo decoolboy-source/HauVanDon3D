@@ -497,7 +497,7 @@ box(4800, 24300, 6000, 25100, 0, 1.2, "MAY"); cyl(6900, 24800, 400, 0, 1.8, "BIN
 
 # --- R02b (theo hình bố trí anh gửi 11/12/2026, quy đổi theo lưới cột ~16,6 mm/px): 2 line đặt cạnh nhau, mỗi line chạy bắc -> nam:
 # bàn cân TB18 + băng nạp (khu tập kết) -> gầu nâng -> máy rửa TB2 (đặt dọc, ngay trong vách mới y 55,95 m) -> cân liên tục TB21
-# -> băng ra -> băng chia chữ U -> 2 bàn phân loại TB13 (công nhân ngồi 2 bên, 5 chỗ/bên) -> băng nạp TB14 phía đông.
+# -> băng ra -> băng chia chữ U -> 2 bàn phân loại TB13 (anh Đệ xác nhận 11/12/2026: bàn có ghế là bàn phân loại hàu; công nhân ngồi 2 bên, 5 chỗ/bên) -> băng nạp TB14 phía đông.
 # Line GĐ1 phía tây (gần kho TB7), line GĐ2 cách 6,96 m vẽ nhạt. Kích thước máy là đề xuất, chờ catalogue.
 LINE_DX = {"GĐ1": 0, "GĐ2": 6960}
 def lb(x1, y1, x2, y2, z2, mt, c): box(x1, y1, x2, y2, 0, z2, mt if c else mt + "_CHO")
