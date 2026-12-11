@@ -95,7 +95,7 @@ for(const l of D.L){const [t,x,y,z,s,k]=l;const cv=document.createElement('canva
  const m=new THREE.Mesh(pl,new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(x,z+0.02,-y);m.renderOrder=5;(/2$/.test(k)?G.t2:G.lab).add(m)}
 const VW={iso:[[-45,95,52],[40,0,-30]],top:[[39.5,135,-31.99],[39.5,0,-32]],kho:[[52,28,22],[54,0,-7]],iqf:[[24,42,14],[40,0,-26]],cb:[[86,30,-2],[66,0,-25]],
  tr:[[30,30,-22],[42,0,-47]],vo:[[52,30,-86],[52,0,-58]],pt:[[-26,30,-22],[6,0,-40]],vp:[[10,26,18],[18,0,-14]],t2:[[2,52,40],[38,4.5,-14]],
- tn:[[-16,40,-92],[20,0,-60]],tk:[[36,20,-33],[21,0,-49]],mn:[[-8,16,-30],[4,1,-42]],dn:[[-16,24,-26],[5,8,-41]],xh:[[94,22,14],[74,0,-3]]};
+ tn:[[-16,40,-92],[20,0,-60]],tk:[[36,20,-33],[21,0,-49]],mn:[[-4,14,-28],[9,1,-38]],ch:[[16,14,-17],[6,1,-27.5]],da:[[64,12,-31],[67,1,-41]],dn:[[-16,24,-26],[5,8,-41]],xh:[[94,22,14],[74,0,-3]]};
 let cur='iso';function go(k){cur=k;const [p,t]=VW[k];const f=C.aspect<1?Math.min(1.7,0.72/C.aspect):1;C.position.set(t[0]+(p[0]-t[0])*f,t[1]+(p[1]-t[1])*f,t[2]+(p[2]-t[2])*f);ctl.target.set(...t);ctl.update()}
 document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x===b));go(b.dataset.v)});
 const tg=(id,g)=>{const b=document.getElementById(id);b.onclick=()=>{g.visible=!g.visible;b.classList.toggle('on',g.visible)}};tg('tw',G.wall);tg('tc',G.ceil);tg('tr',G.roof);tg('tl',G.lab);tg('t2b',G.t2);tg('tcy',G.cay);
