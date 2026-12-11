@@ -352,12 +352,14 @@ label("tủ đông gió TB3 (GĐ2)", 32400, 19900, 0.08, 0.5, "equip")
 # băng tải tách ruột 3 tầng TB14
 # R02 (anh Đệ chốt 11/12/2026): 7 module = 5 GĐ1 + 1 GĐ2 + 1 dự phòng (TH_ThietBi 5+1; TH_KiemTraKichBan đề xuất dự phòng 1),
 # xếp lại đều sau khi dời dây chuyền rửa ra ngoài: module 1,9 × 8,6 m (theo block bản vẽ), bước 3,3 m, lối thao tác 1,4 m giữa 2 module
-TB14_Y = (42000, 50600)
-TB14 = [(25000, "DP"), (28300, "GĐ2"), (31600, "GĐ1"), (34900, "GĐ1"), (38200, "GĐ1"), (41500, "GĐ1"), (44800, "GĐ1")]
-for x1, gd in TB14:
-    box(x1, TB14_Y[0], x1 + 1900, TB14_Y[1], 0, 1.6, "BANGTAI" if gd == "GĐ1" else "BANGTAI_CHO")
-label("băng tải tách ruột 3 tầng TB14 · 5 module GĐ1", 39000, 41300, 0.08, 0.5, "equip")
-label("TB14 GĐ2", 29250, 41300, 0.08, 0.4, "prop"); label("TB14 dự phòng", 25950, 41300, 0.08, 0.4, "prop")
+# R02b (theo hình bố trí anh gửi 11/12/2026): 6 module theo block "Line BC" trên bản vẽ (x 30,3–46,2 m) + 1 dự phòng phía đông
+TB14 = [(30302, 41906, 50520, "GĐ1"), (32802, 41906, 50520, "GĐ1"), (35302, 41906, 50520, "GĐ1"), (37802, 41906, 50520, "GĐ1"),
+        (41802, 41906, 50520, "GĐ1"), (44302, 41906, 50520, "GĐ2"), (48600, 42900, 51000, "DP")]
+for x1, y1, y2, gd in TB14:
+    box(x1, y1, x1 + 1895, y2, 0, 1.6, "BANGTAI" if gd == "GĐ1" else "BANGTAI_CHO")
+box(30302, 41000, 46197, 41700, 0, 0.9, "BANGTAI")          # băng nạp hàu đã phân loại vào đầu nam các module (theo hình)
+label("băng tải tách ruột 3 tầng TB14 · 5 module GĐ1", 38500, 41350, 1.0, 0.45, "equip")
+label("TB14 GĐ2", 45250, 46200, 1.7, 0.4, "prop"); label("TB14 dự phòng", 49550, 46900, 1.7, 0.4, "prop")
 box(47738, 40050, 51950, 42133, 0, 1.0, "INOX")
 # máy rửa ruột sục khí TB10
 for i in ins("bubble washing machine"):
@@ -493,21 +495,30 @@ for k in range(5): box(1200 + k * 1100, 29700, 2000 + k * 1100, 30300, 0, 0.7, "
 prop("5 bơm nước lạnh", 3700, 29200, 0.8, 0.4)
 box(4800, 24300, 6000, 25100, 0, 1.2, "MAY"); cyl(6900, 24800, 400, 0, 1.8, "BINH"); prop("khí nén", 6000, 26200, 1.3, 0.4)
 
-# --- R02 (anh Đệ chốt 11/12/2026): khu tập kết – phân loại hàu xô có 2 line chạy tây -> đông (TH_ThietBi: GĐ1 1 line, GĐ2 1 line):
-# bàn cân tiếp nhận TB18 -> máy rửa hàu xô TB2 3 t/h -> cân băng tải liên tục TB21 -> băng phân loại size TB13 1,5 t/h -> vào khu tách ruột.
-# Line GĐ1 ở phía nam (gần khu tách ruột), line GĐ2 phía bắc vẽ nhạt. Kích thước máy là đề xuất, chờ catalogue.
-LINE_Y = {"GĐ1": 58000, "GĐ2": 61800}
-for gd, yc in LINE_Y.items():
+# --- R02b (theo hình bố trí anh gửi 11/12/2026, quy đổi theo lưới cột ~16,6 mm/px): 2 line đặt cạnh nhau, mỗi line chạy bắc -> nam:
+# bàn cân TB18 + băng nạp (khu tập kết) -> gầu nâng -> máy rửa TB2 (đặt dọc, ngay trong vách mới y 55,95 m) -> cân liên tục TB21
+# -> băng ra -> băng chia chữ U -> 2 bàn phân loại TB13 (công nhân ngồi 2 bên, 5 chỗ/bên) -> băng nạp TB14 phía đông.
+# Line GĐ1 phía tây (gần kho TB7), line GĐ2 cách 6,96 m vẽ nhạt. Kích thước máy là đề xuất, chờ catalogue.
+LINE_DX = {"GĐ1": 0, "GĐ2": 6960}
+def lb(x1, y1, x2, y2, z2, mt, c): box(x1, y1, x2, y2, 0, z2, mt if c else mt + "_CHO")
+for gd, dx in LINE_DX.items():
     c = gd == "GĐ1"
-    box(16900, yc - 600, 18100, yc + 600, 0, 0.9, "INOX")                                   # TB18: 2 bàn, đều lắp GĐ1
-    box(18400, yc - 900, 23900, yc + 900, 0, 2.2, "MAYRUA" if c else "MAYRUA_CHO")
-    box(24100, yc - 700, 25300, yc + 700, 0, 1.0, "INOX" if c else "INOX_CHO")
-    box(25500, yc - 700, 31000, yc + 700, 0, 1.1, "BANGTAI" if c else "BANGTAI_CHO")
-for t_, x in (("bàn cân TB18", 17500), ("rửa hàu xô TB2 · 3 t/h", 21150), ("cân liên tục TB21", 24700), ("phân loại size TB13 · 1,5 t/h", 28250)):
-    prop(t_, x, 56650, 0.08, 0.36)
-prop("line 2 · chờ GĐ2", 24000, 63300, 0.08, 0.42)
+    box(17240 + dx, 57300, 18440 + dx, 58400, 0, 0.9, "INOX")                    # TB18 bàn cân tiếp nhận (2 bàn, GĐ1)
+    lb(17240 + dx, 56100, 20220 + dx, 56870, 0.9, "BANGTAI", c)                  # băng nạp
+    lb(20220 + dx, 55750, 21130 + dx, 57030, 1.6, "BANGTAI", c)                  # gầu nâng vào máy rửa
+    lb(19970 + dx, 52150, 21460 + dx, 55700, 2.2, "MAYRUA", c)                   # máy rửa hàu xô TB2
+    lb(20380 + dx, 50900, 21210 + dx, 52150, 1.0, "INOX", c)                     # cân liên tục TB21
+    lb(20500 + dx, 40800, 21100 + dx, 50900, 0.9, "BANGTAI", c)                  # băng ra + băng chia
+    lb(17450 + dx, 45770, 20500 + dx, 46100, 0.9, "BANGTAI", c)
+    lb(17450 + dx, 40800, 20500 + dx, 41130, 0.9, "BANGTAI", c)
+    lb(17450 + dx, 46100, 18250 + dx, 50400, 0.9, "BANGTAI", c)                  # 2 bàn phân loại TB13
+    lb(17450 + dx, 41130, 18250 + dx, 45430, 0.9, "BANGTAI", c)
+for t_, x, y, z in (("bàn cân TB18", 17840, 58900, 1.0), ("băng nạp + gầu nâng", 19000, 57300, 1.0), ("máy rửa hàu xô TB2 · 3 t/h", 22300, 54000, 2.3),
+                    ("cân liên tục TB21", 22300, 51500, 1.1), ("bàn phân loại TB13 × 2", 17850, 50900, 1.0)):
+    prop(t_, x, y, z, 0.34)
+prop("line 2 · chờ GĐ2", 27000, 58200, 0.08, 0.42)
 # --- băng cào thu vỏ TB28 (2 tuyến): gom dưới đầu bắc các module TB14, chạy ra khu nghiền vỏ, máy nghiền TB29
-box(25000, 50800, 41050, 51400, 0, 0.5, "BANGCAO"); box(41500, 50800, 47250, 51400, 0, 0.5, "BANGCAO")
+box(30302, 50800, 41050, 51400, 0, 0.5, "BANGCAO"); box(41500, 50800, 47250, 51400, 0, 0.5, "BANGCAO")
 for x in (40450, 46650):
     box(x, 51400, x + 600, 57000, 0, 1.0, "BANGCAO")
     box(x - 850, 57000, x + 1450, 59400, 0, 2.0, "MAYNGHIEN")
@@ -536,7 +547,7 @@ box(57500, 15200, 61000, 16100, 0, 1.3, "MAY"); prop("dò KL, cân, in mã TB17"
 FCU = {"IQF": [(35000, 29000), (46000, 29000)], "CB": [(56000, 22000), (62000, 30000)],
        "RR": [(56000, 50800), (62000, 50800)], "NR": [(73000, 44500)], "DGR": [(73000, 35000)],
        "DGH": [(59500, 13200)], "DGHN": [(39000, 37000)], "NL": [(49500, 32700)], "TNO": [(23000, 35000)],
-       "TR": [(36000, 51000), (42000, 51000), (48000, 51000)], "RH": [(19000, 41500), (24000, 41500), (22000, 54000), (28000, 54000)]}
+       "TR": [(36000, 51000), (42000, 51000), (48000, 51000)], "RH": [(23000, 53500), (29500, 53500), (23000, 43500), (28700, 48500)]}
 for pts in FCU.values():
     for x, y in pts: box(x - 700, y - 450, x + 700, y + 450, H_TRAN - 0.40, H_TRAN - 0.05, "FCU")   # FCU loại treo trần (ceiling suspended), treo dưới trần panel
 
@@ -629,11 +640,13 @@ FLOW = [
  ["HX", "Hàu xô: xe nguyên liệu → bàn cân TB18 → kho mát TB7 (trữ qua đêm)", "#92400e",
   pts((19500, 64300), (17500, 63300), (17500, 62500), (16400, 60800), (16400, 56800), (15900, 53000), (15900, 51300),
       (14500, 50900), (13500, 49500), (13500, 40000))],
- ["HX2", "Hàu xô: kho TB7 → rửa TB2 → cân liên tục TB21 → phân loại size TB13 → tách ruột TB14", "#a16207",
-  pts((13000, 42000), (13000, 50200), (14800, 51500), (15300, 52500), (15300, 56500), (16900, 57300), (18400, 58000),
-      (31000, 58000), (30900, 56800), (30900, 41300), (47000, 41300))],
+ ["HX2", "Hàu xô: kho TB7 → băng nạp → rửa TB2 → cân liên tục TB21 → bàn phân loại TB13", "#a16207",
+  pts((13000, 42000), (13000, 50200), (14800, 51500), (15300, 52500), (15300, 56500), (16500, 57850), (17800, 57850), (17800, 56500),
+      (20700, 56500), (20700, 52150), (20800, 50900), (20800, 41000), (17850, 41000), (17850, 45300))],
+ ["HX3", "Hàu đã phân loại → băng nạp → tách vỏ / tách ruột TB14", "#a16207",
+  pts((18700, 46000), (29700, 46000), (29700, 41350), (46000, 41350))],
  ["SP1", "SP1 hàu nguyên con mát: đóng thùng xốp + đá vảy TB20 → kho mát TB9", "#f59e0b",
-  pts((31000, 58400), (30500, 56800), (30500, 41000), (30500, 39550), (38300, 39550), (38300, 37200), (37500, 35700), (40000, 35700),
+  pts((18700, 43300), (19600, 43300), (19600, 46600), (29700, 46600), (29900, 40500), (30000, 39550), (38300, 39550), (38300, 37200), (37500, 35700), (40000, 35700),
       (40000, 37300), (39200, 38700), (39200, 39550), (72300, 39550), (72300, 37000), (71200, 33500), (71200, 28800),
       (72300, 27600), (72300, 23500))],
  ["SP3", "SP3 hàu nửa mảnh: tách vỏ TB14 → IQF TB6 → hàn khay, dò KL TB16/17 → kho đông TB4", "#2563eb",
@@ -652,7 +665,7 @@ FLOW = [
  ["SP56B", "", "#16a34a",
   pts((59000, 14200), (57400, 12700), (57400, 11500), (51890, 11500), (51890, 9000), (51890, 4500))],
  ["VO", "Vỏ: băng cào TB28 → nghiền TB29 → đóng bao → xe chở vỏ", "#6b7280",
-  pts((25000, 51100), (40750, 51100), (40750, 57000), (40750, 58600), (38500, 58300), (37500, 57300), (38500, 62000), (40800, 64300), (41800, 65000))],
+  pts((30302, 51100), (40750, 51100), (40750, 57000), (40750, 58600), (38500, 58300), (37500, 57300), (38500, 62000), (40800, 64300), (41800, 65000))],
  ["VO2", "", "#6b7280", pts((41500, 51100), (46950, 51100), (46950, 57000), (46950, 59600), (44000, 61200), (40800, 64300))],
  ["XH", "Xuất hàng: kho đông, kho mát → P. xuất hàng → xe lạnh", "#7c3aed",
   pts((41781, 5000), (41781, 10300), (72600, 10300), (72600, 8000), (75000, 4500), (75898, 1200), (75898, -1500))],
@@ -662,12 +675,18 @@ FLOW = [
 # --- băng tải: [x1,y1,x2,y2, cao mặt băng, hướng chạy, kiểu hàng trên băng, màu hàng, khoảng cách hàng (m), tốc độ (m/s)]
 BT = []
 def belt(x1, y1, x2, y2, zt, d, kieu, mau, kc=0.6, v=0.35): BT.append(mm(x1, y1, x2, y2) + [zt, d, kieu, mau, kc, v])
-belt(18400, 57100, 23900, 58900, 2.2, "x+", "hau", "#7c6f5a", 0.45)           # rửa hàu xô TB2 (line GĐ1)
-belt(24100, 57300, 25300, 58700, 1.0, "x+", "hau", "#7c6f5a", 0.5)            # cân liên tục TB21
-belt(25500, 57300, 31000, 58700, 1.1, "x+", "hau", "#8a7d68", 0.42)           # phân loại size TB13
-for x1, gd in TB14:                                                            # tách vỏ / tách ruột TB14 (module GĐ1 chạy)
-    if gd == "GĐ1": belt(x1, TB14_Y[0], x1 + 1900, TB14_Y[1], 1.6, "y+", "hau", "#9a8f7c", 0.7, 0.18)
-belt(25000, 50800, 41050, 51400, 0.5, "x+", "vo", "#d6d3d1", 0.35, 0.3)        # băng cào vỏ TB28 – đoạn gom
+belt(17240, 56100, 20220, 56870, 0.9, "x+", "hau", "#7c6f5a", 0.5)            # băng nạp (line GĐ1)
+belt(19970, 52150, 21460, 55700, 2.2, "y-", "hau", "#7c6f5a", 0.45)           # máy rửa TB2
+belt(20380, 50900, 21210, 52150, 1.0, "y-", "hau", "#7c6f5a", 0.5)            # cân liên tục TB21
+belt(20500, 41130, 21100, 50900, 0.9, "y-", "hau", "#8a7d68", 0.5)            # băng ra, băng chia
+belt(17450, 45770, 20500, 46100, 0.9, "x-", "hau", "#8a7d68", 0.5)
+belt(17450, 40800, 21100, 41130, 0.9, "x-", "hau", "#8a7d68", 0.5)
+belt(17450, 46100, 18250, 50400, 0.9, "y+", "hau", "#8a7d68", 0.55, 0.2)      # bàn phân loại TB13
+belt(17450, 41130, 18250, 45430, 0.9, "y+", "hau", "#8a7d68", 0.55, 0.2)
+belt(30302, 41000, 46197, 41700, 0.9, "x+", "hau", "#9a8f7c", 0.6)            # băng nạp TB14
+for x1, y1, y2, gd in TB14:                                                    # tách vỏ / tách ruột TB14 (module GĐ1 chạy)
+    if gd == "GĐ1": belt(x1, y1, x1 + 1895, y2, 1.6, "y+", "hau", "#9a8f7c", 0.7, 0.18)
+belt(30302, 50800, 41050, 51400, 0.5, "x+", "vo", "#d6d3d1", 0.35, 0.3)        # băng cào vỏ TB28 – đoạn gom
 belt(41500, 50800, 47250, 51400, 0.5, "x+", "vo", "#d6d3d1", 0.35, 0.3)
 for x in (40450, 46650):                                                       # băng cào vỏ TB28 – ra khu nghiền
     belt(x, 51400, x + 600, 57000, 1.0, "y+", "vo", "#d6d3d1", 0.35, 0.3)
@@ -727,7 +746,7 @@ jet(38250, 14350, 1.3, 0, -0.6, 0.8, 1.6, 0.8, 0.3, 16, "#f8fafc", 0.5, 0.45, 0.
 for i in ins("bubble washing machine"):
     s = [v for v in i[9] if v[0] == "LWPOLYLINE"][0]
     BUB.append(mm(s[1], s[2], s[3], s[4]) + [0.9, 1.45, 30])
-BUB.append(mm(18500, 57200, 23800, 58800) + [2.2, 2.75, 50])                   # TB2 phun rửa (line GĐ1)
+BUB.append(mm(20070, 52300, 21360, 55550) + [2.2, 2.75, 50])                   # TB2 phun rửa (line GĐ1)
 BUB.append(mm(62700, 61400, 67300, 62800) + [1.8, 2.3, 30])                    # TB30 rửa sọt
 # đèn báo chạy (xanh nháy) trên máy nén, chiller, bơm, máy đá, IQF
 for x, y, z in [(3500, 36900, 2.35), (3400, 44400, 2.35), (3700, 46900, 2.55), (2600, 24950, 1.95), (32000, 37100, 4.35),
@@ -743,17 +762,21 @@ def pt(path, u, z=0.0, g="main", v=1.1): P.append({"t": "pt", "p": pts(*path), "
 def sh(path, u, carry, need=None, take=None, give=None, w=(2.0, 1.5), ph=0.0):
     P.append({"t": "sh", "p": pts(*path), "z": 0, "u": u, "c": carry, "need": need, "take": take, "give": give, "w": list(w), "ph": ph, "g": "main"})
 # tiếp nhận, kho TB7, 2 line rửa – cân – phân loại ngoài khu tập kết (line GĐ1 chạy)
-st(17500, 59200, -90, "tho"); st(17500, 60600, 90, "tho")
-sh([(19000, 64300), (17800, 63500), (17500, 63000)], "tho", "#2563eb", need="NL", take="NL", ph=0)
-sh([(20500, 64300), (16300, 63300), (16300, 59900), (17000, 59700)], "tho", "#2563eb", need="NL", take="NL", ph=0.5)
-sh([(15600, 51300), (15600, 56300), (17900, 57000)], "tho", "#2563eb", ph=0.3)          # từ kho TB7 ra đầu máy rửa
-st(21000, 56700, 90, "tho"); st(24700, 56700, 90, "tho")
-for x, y, a in [(26500, 56700, 90), (28500, 56700, 90), (27500, 59300, -90), (29500, 59300, -90)]: st(x, y, a, "tho")
-# tách vỏ / tách ruột TB14: 5 module GĐ1 × 8 chỗ (2 phía) – vẽ minh họa
-for x1, gd in TB14:
+st(17840, 58900, -90, "tho")                                                    # cân tiếp nhận TB18
+sh([(19000, 64300), (18500, 63000), (18300, 59400)], "tho", "#2563eb", need="NL", take="NL", ph=0)
+sh([(20500, 64300), (19200, 63000), (19000, 59400), (18600, 58900)], "tho", "#2563eb", need="NL", take="NL", ph=0.5)
+sh([(15600, 51300), (15600, 56300), (16500, 57400), (17000, 57300)], "tho", "#2563eb", ph=0.3)   # từ kho TB7 ra đầu băng nạp
+st(16800, 56500, 0, "tho"); st(21800, 54000, 180, "tho"); st(21800, 51500, 180, "tho")
+# bàn phân loại TB13 line GĐ1: 2 bàn × 5 chỗ × 2 phía, ngồi
+for y0 in (41600, 46600):
+    for k in range(5): st(17050, y0 + k * 850, 0, "tho", "sit"); st(18650, y0 + k * 850, 180, "tho", "sit")
+# tách vỏ / tách ruột TB14: 5 module GĐ1, công nhân phía tây mỗi module + phía đông module 4, 5 – vẽ minh họa
+for x1, y1, y2, gd in TB14:
     if gd != "GĐ1": continue
-    for y in (43000, 45200, 47400, 49600): st(x1 - 450, y, 0, "sach"); st(x1 + 2350, y, 180, "sach")
-for x in (48800, 50500): st(x, 42700, -90, "sach")
+    for y in (43200, 45800, 48400): st(x1 - 300, y, 0, "sach")
+for x in (40000, 44000):
+    for y in (43200, 45800, 48400): st(x, y, 180, "sach")
+for x in (48800, 50500): st(x, 42500, -90, "sach")
 # rửa ruột, hạ nhiệt, soi đèn
 st(56000, 44000, 180, "sach"); st(59000, 46500, 180, "sach"); st(61300, 44000, 0, "sach")
 st(64100, 43250, 0, "sach"); st(64400, 47000, 0, "sach"); st(70500, 46000, 0, "sach", "idle")
