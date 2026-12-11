@@ -332,6 +332,16 @@ for (x1, y1, x2, y2, z1) in [(0, 0, 79001, 200, 7.5), (0, 0, 200, 34000, 7.5), (
 # góc ĐB vuông theo bản vẽ (P. KỸ THUẬT); bỏ tấm vát đặt sai chéo qua phòng (sửa 10/12/2026)
 # tường thấp ngăn mái bằng văn phòng với mái xưởng
 box(29101, 10000, 79001, 10200, 7.7, 8.2, "OPMAI"); box(29101, 10000, 29301, 37000, 7.7, 8.2, "OPMAI")
+# R02 (anh Đệ 12/12/2026): pin mặt trời phủ toàn bộ mái xưởng và mái bằng văn phòng, phụ trợ (minh họa).
+# Mái dốc: tấm "PV" ở trên đã vẽ vân từng tấm pin (khung.html). Mái bằng: dãy pin nghiêng 12° về hướng nam,
+# tấm 2,28 × 1,13 m đặt dọc, bước dãy 3,5 m, chừa 1,2 m sát tường chắn mái. Không gồm sàn dàn ngưng phòng máy NH3.
+PV_TILT = 12
+_ln, _cs, _sn = 2.28, math.cos(math.radians(PV_TILT)), math.sin(math.radians(PV_TILT))
+for (x1, y1, x2, y2) in [(200, 200, 12050, 31928), (12050, 200, 29101, 34000), (29301, 200, 78801, 10000), (12050, 34000, 29101, 37000), (200, 51950, 12050, 63800)]:
+    y = y1 + 1200
+    while y + _ln * 1000 * _cs <= y2 - 1200:
+        ROT.append([(x1 + x2) / 2000, y / 1000 + _ln * _cs / 2, (x2 - x1 - 2400) / 1000, _ln, 7.7 + 0.35 + _ln * _sn / 2, PV_TILT, "PV"])
+        y += 3500
 
 # ---------------------------------------------------------------- thiết bị
 def ins(name):
