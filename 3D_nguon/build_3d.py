@@ -832,9 +832,41 @@ FORK = {"home": mm(74500, 5500),
               {"p": pts((75898, 3500)), "rev": 1},
               {"p": pts((74500, 5500))}],
         "stage": [mm(76700, 7600), mm(76700, 5900), mm(76700, 4200)]}
+# ================================================================ CÂY XANH NGOÀI RANH ĐẤT (R02 · 11/12/2026, minh họa)
+# Vành cây cách ranh đất 3–16 m, xếp lưới 6,5 m có xê dịch ngẫu nhiên (cố định hạt 5126). Chừa lối xe: phía bắc x 8 m (xe vào),
+# phía tây và đông theo tuyến xe y −8,6 m, phía nam trước cổng đón khách và cổng xuất hàng. Loại cây: tán tròn (bàng, keo) và dáng nhọn (phi lao).
+import random as _rd
+def _in_poly(x, y, P):
+    c = False
+    for i in range(len(P)):
+        (x1, y1), (x2, y2) = P[i], P[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
+def _d_poly(x, y, P):
+    d = 1e18
+    for i in range(len(P)):
+        (x1, y1), (x2, y2) = P[i - 1], P[i]
+        dx, dy = x2 - x1, y2 - y1; u = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+        d = min(d, ((x - x1 - u * dx) ** 2 + (y - y1 - u * dy) ** 2) ** 0.5)
+    return d
+ROADS = [(4000, 70000, 12000, 90000), (-30000, -12600, 3000, -4600), (85000, -12600, 105000, -4500)]   # lối xe ngoài ranh (mm)
+GAPS = ROADS + [(50000, -30000, 60000, -10000), (72000, -30000, 83000, -10000)]
+TREE = []
+_r = _rd.Random(5126)
+for gx in range(-24000, 104000, 6500):
+    for gy in range(-29000, 89000, 6500):
+        x, y = gx + _r.uniform(-2200, 2200), gy + _r.uniform(-2200, 2200)
+        if _in_poly(x, y, LOT): continue
+        d = _d_poly(x, y, LOT)
+        if d < 3000 or d > 16000 or any(a1 - 1500 < x < a2 + 1500 and b1 - 1500 < y < b2 + 1500 for a1, b1, a2, b2 in GAPS): continue
+        k = 1 if _r.random() < 0.35 else 0
+        h = _r.uniform(7, 11) if k else _r.uniform(5, 8.5)
+        TREE.append([round(x / 1000, 2), round(y / 1000, 2), round(h, 2), round(_r.uniform(1.8, 3.0) if not k else _r.uniform(1.4, 2.0), 2), k, _r.randrange(4)])
+OUT = [-26, -31, 106, 91]      # nền cỏ ngoài ranh (m)
 ANIM = {"FLOW": FLOW, "BT": BT, "FAN": FAN, "JET": JET, "BUB": BUB, "LAMP": LAMP, "P": P, "TRUCK": TRUCK, "FORK": FORK}
 
-D = {"B": B, "R": ROT, "RZ": RZ, "CYX": CYX, "L": L, "M": M, "CY": CY, "CYH": CYH, "LOT": [[p[0] / 1000, p[1] / 1000] for p in LOT], "A": ANIM}
+D = {"B": B, "R": ROT, "RZ": RZ, "CYX": CYX, "L": L, "M": M, "CY": CY, "CYH": CYH, "LOT": [[p[0] / 1000, p[1] / 1000] for p in LOT], "A": ANIM,
+     "TREE": TREE, "OUT": OUT, "ROAD": [[v / 1000 for v in r_] for r_ in ROADS]}
 
 # ---------------------------------------------------------------- HTML
 three_js = open(os.path.join(HERE, "three_r128_orbit.html"), encoding="utf-8").read()   # three.js r128 + OrbitControls (MIT)

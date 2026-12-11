@@ -50,7 +50,7 @@ body.info aside{display:block}
 <div class="note">Hoạt cảnh chỉ để dễ hình dung cách nhà máy chạy: số người, vị trí xe và đường đi là minh họa, không phải định biên hay thiết kế giao thông; vài đoạn luồng vẽ xuyên vách ở chỗ bản vẽ chưa có cửa chuyển hàng. Nút "Vận hành" dừng/chạy, "×1" đổi tốc độ, "Luồng SP" ẩn/hiện vạch luồng.</div>
 <div class="note">Nhãn tím = đề xuất bố trí của NASA (phòng máy NH₃, dàn ngưng, máy đá, thiết bị dây chuyền). Các nút dưới cùng: chọn góc nhìn, ẩn/hiện vách, trần, mái + cột, tầng 2 và chữ. Máy tính: giữ chuột trái để xoay, chuột phải để dời, cuộn để phóng to. Điện thoại: 1 ngón để xoay, 2 ngón để phóng to và dời.</div></aside>
 <nav><div class="vws"><button data-v="iso" class="on">Phối cảnh</button><button data-v="top">Mặt bằng</button><button data-v="kho">Kho lạnh</button><button data-v="iqf">IQF + đóng gói</button><button data-v="cb">Chế biến + kho mát</button><button data-v="tk">Tập kết hàu</button><button data-v="tr">Tách ruột</button><button data-v="vo">Khu vỏ</button><button data-v="pt">Phụ trợ + chiller</button><button data-v="vp">Văn phòng + WC</button><button data-v="t2">Tầng 2 văn phòng</button><button data-v="tn">Tiếp nhận + xe</button><button data-v="dn">Dàn ngưng</button><button data-v="xh">Xuất hàng</button></div><span class="sep"></span>
-<div class="tgs"><button id="ti">ⓘ Thông tin</button><button id="tv" class="on">⏸ Vận hành</button><button id="tsp">×1</button><button id="tf" class="on">Luồng SP</button><button id="tw" class="on">Vách</button><button id="tc">Trần</button><button id="tr">Mái + cột</button><button id="t2b" class="on">Tầng 2</button><button id="tl" class="on">Chữ</button></div></nav>
+<div class="tgs"><button id="ti">ⓘ Thông tin</button><button id="tv" class="on">⏸ Vận hành</button><button id="tsp">×1</button><button id="tf" class="on">Luồng SP</button><button id="tw" class="on">Vách</button><button id="tc">Trần</button><button id="tr">Mái + cột</button><button id="t2b" class="on">Tầng 2</button><button id="tcy" class="on">Cây</button><button id="tl" class="on">Chữ</button></div></nav>
 /*THREE*/
 <script>
 /*DATA*/
@@ -61,6 +61,18 @@ S.add(new THREE.HemisphereLight(0xffffff,0x8a8f99,0.85));const dl=new THREE.Dire
 const G={wall:new THREE.Group(),ceil:new THREE.Group(),main:new THREE.Group(),lab:new THREE.Group(),roof:new THREE.Group(),t2:new THREE.Group()};for(const k in G)S.add(G[k]);G.ceil.visible=false;G.roof.visible=false;
 {const sh=new THREE.Shape(D.LOT.map(p=>new THREE.Vector2(p[0],p[1])));const g=new THREE.ExtrudeGeometry(sh,{depth:0.2,bevelEnabled:false});g.rotateX(-Math.PI/2);
  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xc9cfc2}));m.position.y=-0.21;S.add(m)}
+/* cây xanh ngoài ranh đất (minh họa) + nền cỏ + lối xe */
+G.cay=new THREE.Group();S.add(G.cay);
+{const [x1,y1,x2,y2]=D.OUT;const pg=new THREE.PlaneGeometry(x2-x1,y2-y1);pg.rotateX(-Math.PI/2);const m=new THREE.Mesh(pg,new THREE.MeshLambertMaterial({color:0xb7c9a4}));m.position.set((x1+x2)/2,-0.26,-(y1+y2)/2);S.add(m);
+ for(const [a1,b1,a2,b2] of D.ROAD){const rg=new THREE.PlaneGeometry(a2-a1,b2-b1);rg.rotateX(-Math.PI/2);const r=new THREE.Mesh(rg,new THREE.MeshLambertMaterial({color:0x9ca3af}));r.position.set((a1+a2)/2,-0.23,-(b1+b2)/2);S.add(r)}
+ const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),Sc=new THREE.Vector3();
+ const TC=['#4d7c3a','#3f6f35','#5b8a3c','#6a9a45'],PC=['#2f5d3a','#35663f','#2a5434','#3b6b44'];
+ const tg_=new THREE.CylinderGeometry(.12,.18,1,6),sg=new THREE.SphereGeometry(1,10,8),cg=new THREE.ConeGeometry(1,1,8);
+ const tm=new THREE.InstancedMesh(tg_,new THREE.MeshLambertMaterial({color:'#7a5a3c'}),D.TREE.length);
+ const by_={};D.TREE.forEach(t=>{(by_[t[4]+'_'+t[5]]=by_[t[4]+'_'+t[5]]||[]).push(t)});
+ D.TREE.forEach(([x,y,h,r,k],i)=>{const th=k?h*.35:h*.45;M4.compose(V.set(x,th/2,-y),Q.identity(),Sc.set(1.3,th,1.3));tm.setMatrixAt(i,M4)});G.cay.add(tm);
+ for(const key in by_){const [k,c]=key.split('_').map(Number),L_=by_[key];const im=new THREE.InstancedMesh(k?cg:sg,new THREE.MeshLambertMaterial({color:(k?PC:TC)[c]}),L_.length);
+  L_.forEach(([x,y,h,r],i)=>{if(k)M4.compose(V.set(x,h*.3+(h*.7)/2,-y),Q.identity(),Sc.set(r,h*.7,r));else M4.compose(V.set(x,h*.45+r*.75,-y),Q.identity(),Sc.set(r,r*.85,r));im.setMatrixAt(i,M4)});G.cay.add(im)}}
 const box=new THREE.BoxGeometry(1,1,1);const by={};for(const b of D.B)(by[b[6]]=by[b[6]]||[]).push(b);
 const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),Sc=new THREE.Vector3();const MT={};
 function mat(k){if(MT[k])return MT[k];const p=D.M[k];const mt=new THREE.MeshLambertMaterial({color:new THREE.Color(p[0],p[1],p[2]),side:THREE.DoubleSide});if(p[3]<1){mt.transparent=true;mt.opacity=p[3];mt.depthWrite=false}return MT[k]=mt}
@@ -86,12 +98,12 @@ const VW={iso:[[-45,95,52],[40,0,-30]],top:[[39.5,135,-31.99],[39.5,0,-32]],kho:
  tn:[[-16,40,-92],[20,0,-60]],tk:[[6,20,-74],[23,0,-57]],mn:[[-8,16,-30],[4,1,-42]],dn:[[-16,24,-26],[5,8,-41]],xh:[[94,22,14],[74,0,-3]]};
 let cur='iso';function go(k){cur=k;const [p,t]=VW[k];const f=C.aspect<1?Math.min(1.7,0.72/C.aspect):1;C.position.set(t[0]+(p[0]-t[0])*f,t[1]+(p[1]-t[1])*f,t[2]+(p[2]-t[2])*f);ctl.target.set(...t);ctl.update()}
 document.querySelectorAll('nav button[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x===b));go(b.dataset.v)});
-const tg=(id,g)=>{const b=document.getElementById(id);b.onclick=()=>{g.visible=!g.visible;b.classList.toggle('on',g.visible)}};tg('tw',G.wall);tg('tc',G.ceil);tg('tr',G.roof);tg('tl',G.lab);tg('t2b',G.t2);
+const tg=(id,g)=>{const b=document.getElementById(id);b.onclick=()=>{g.visible=!g.visible;b.classList.toggle('on',g.visible)}};tg('tw',G.wall);tg('tc',G.ceil);tg('tr',G.roof);tg('tl',G.lab);tg('t2b',G.t2);tg('tcy',G.cay);
 const mq=matchMedia('(max-width:800px),(max-height:500px)'),tbl=document.querySelector('.tb'),asd=document.querySelector('aside');
 function place(){if(mq.matches){if(tbl.parentNode!==asd)asd.prepend(tbl)}else{document.body.classList.remove('info');document.getElementById('ti').classList.remove('on');if(tbl.parentNode===asd)document.body.insertBefore(tbl,asd)}document.documentElement.style.setProperty('--nh',document.querySelector('nav').offsetHeight+'px')}
 document.getElementById('ti').onclick=e=>{e.currentTarget.classList.toggle('on',document.body.classList.toggle('info'))};
 let lastPortrait=null;function rs(){const w=innerWidth,h=innerHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();place();const pt=w<h;if(lastPortrait!==null&&pt!==lastPortrait)go(cur);lastPortrait=pt}addEventListener('resize',rs);rs();
-{const hs=location.hash.slice(1).split('+'),h=hs[0];if(hs.includes('mai'))document.getElementById('tr').click();if(hs.includes('not2'))document.getElementById('t2b').click();if(hs.includes('tran'))document.getElementById('tc').click();const k=VW[h]?h:'iso';go(k);document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===k))}
+{const hs=location.hash.slice(1).split('+'),h=hs[0];if(hs.includes('mai'))document.getElementById('tr').click();if(hs.includes('not2'))document.getElementById('t2b').click();if(hs.includes('nocay'))document.getElementById('tcy').click();if(hs.includes('tran'))document.getElementById('tc').click();const k=VW[h]?h:'iso';go(k);document.querySelectorAll('nav button[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===k))}
 window.__go=go;
 /* ================= HOẠT CẢNH VẬN HÀNH (R01) ================= */
 const A=D.A;G.anim=new THREE.Group();G.flow=new THREE.Group();S.add(G.anim,G.flow);
